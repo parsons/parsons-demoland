@@ -3,17 +3,21 @@
 	Screensaver
 </h1>
 <p>
-	Before screens went to sleep on their own, screensavers kept them busy. The most famous one is a logo drifting around a black screen, bouncing off the edges and changing color every time it hits one, while everyone waits for it to land perfectly in a corner.
+	Before screens went to sleep on their own, screensavers kept them busy. A famous one is a logo drifting around a black screen, bouncing off the edges and changing color every time it hits one, while everyone waits for it to land perfectly in a corner.
 </p>
 <p>
-	This one already works. <span class="info-code">x</span> and <span class="info-code">y</span> are where the logo is, and <span class="info-code">speedX</span> and <span class="info-code">speedY</span> are how far it moves each step. A timer calls <span class="info-code">move()</span> about 60 times a second. Every time, it adds the speed to the position, and four <span class="info-code">if</span>s check whether the logo has reached a wall. When it has, it flips direction and calls <span class="info-code">hitWall()</span>.
+	<span class="info-code">x</span> and <span class="info-code">y</span> are where the logo is, and <span class="info-code">speedX</span> and <span class="info-code">speedY</span> are how far it moves each step. A timer calls <span class="info-code">move()</span> about 60 times a second. Every time, it adds the speed to the position, and four <span class="info-code">if</span>s check whether the logo has reached a wall. When it has, it flips direction and calls <span class="info-code">hitWall()</span>.
 </p>
 
 <h2>Your task</h2>
 <p>
-	Do these in order. Each one is a little harder than the last.
+	Do the following:
 </p>
 <ol>
+	<li>
+		<strong>Make the logo move slower.</strong> Right now it zips around. Slow it down to a lazy drift.
+		<details><summary>Hint</summary><span class="info-code">speedX</span> and <span class="info-code">speedY</span> are how many pixels the logo moves each step. Smaller numbers make a slower logo, and they don’t have to be whole numbers.</details>
+	</li>
 	<li>
 		<strong>Change the text on every wall hit.</strong> Every time the logo bounces, it should say something new.
 		<details><summary>Hint</summary><span class="info-code">hitWall()</span> already runs on every bounce. Make an array of words, the way <span class="info-code">colors</span> is an array of colors, and set <span class="info-code">logo.textContent</span> to a random one.</details>
@@ -26,6 +30,18 @@
 		<strong>Change the colors of the page on click.</strong> Click anywhere and the whole page changes color.
 		<details><summary>Hint</summary>Listen for <span class="info-code">click</span> on <span class="info-code">document</span>, and change <span class="info-code">document.body.style.backgroundColor</span>. For a random color, pick one from an array. To flip between two colors, use an <span class="info-code">if</span>: if the page is black, make it white, else make it black.</details>
 	</li>
+	<li>
+		<strong>Steer it with the arrow keys.</strong> Press an arrow and the logo heads that way.
+		<details><summary>Hint</summary>Listen for <span class="info-code">keydown</span> on <span class="info-code">document</span>. Check <span class="info-code">event.key</span> with <span class="info-code">if</span> and <span class="info-code">else if</span>. <span class="info-code">"ArrowLeft"</span> means a negative <span class="info-code">speedX</span>, like <span class="info-code">speedX = -1</span>, <span class="info-code">"ArrowRight"</span> means a positive one, and up and down do the same with <span class="info-code">speedY</span>.</details>
+	</li>
+	<li>
+		<strong>Pause it with the space bar.</strong> Press space to freeze the logo, and press it again to let it go.
+		<details><summary>Hint</summary>Use the <span class="info-code">moving</span> variable from task 3. In your <span class="info-code">keydown</span> listener, add an <span class="info-code">else if</span> for <span class="info-code">" "</span>, which is the space bar. Inside it, if <span class="info-code">moving</span> is <span class="info-code">true</span>, make it <span class="info-code">false</span>, else make it <span class="info-code">true</span>.</details>
+	</li>
+	<li>
+		<strong>Make it chase the mouse.</strong> Wherever your mouse goes, the logo follows, until it touches the mouse and gets caught.
+		<details><summary>Hint</summary>Listen for <span class="info-code">mousemove</span> on <span class="info-code">document</span>. If <span class="info-code">event.clientX</span> is bigger than <span class="info-code">x</span>, the mouse is to the right of the logo, so send it right with a positive <span class="info-code">speedX</span>. Else, send it left with a negative one. Do the same with <span class="info-code">event.clientY</span>, <span class="info-code">y</span>, and <span class="info-code">speedY</span>.</details>
+	</li>
 </ol>
 
 <h2>Make it yours</h2>
@@ -35,7 +51,7 @@
 
 <h2>Stretch goal</h2>
 <p>
-	Celebrate the corner. A corner hit is when the logo bounces off a side and the top or bottom in the same step. At the top of <span class="info-code">move()</span>, make a variable with <span class="info-code">var bounces = 0;</span>, add 1 to it inside every bounce, and if <span class="info-code">bounces</span> is 2, do something big.
+	Make your own screensaver using at least one <span class="info-code">if</span> / <span class="info-code">else</span> statement and one event listener, like <span class="info-code">click</span>.
 </p>
 <p>
 	If you ever forget anything, you can check out <a href="https://cheatsheet.gdwithgd.com/js/" target="_blank">Cheatsheet</a> for help!
