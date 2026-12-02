@@ -216,6 +216,9 @@
 			},
 			"clock": {
 				"name": "Clock"
+			},
+			"screensaver": {
+				"name": "Screensaver"
 			}
 		}
 	},

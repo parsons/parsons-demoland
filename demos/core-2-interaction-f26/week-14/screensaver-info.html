@@ -1,0 +1,42 @@
+<h1>
+	<span>Exercise</span>
+	Screensaver
+</h1>
+<p>
+	Before screens went to sleep on their own, screensavers kept them busy. The most famous one is a logo drifting around a black screen, bouncing off the edges and changing color every time it hits one, while everyone waits for it to land perfectly in a corner.
+</p>
+<p>
+	This one already works. <span class="info-code">x</span> and <span class="info-code">y</span> are where the logo is, and <span class="info-code">speedX</span> and <span class="info-code">speedY</span> are how far it moves each step. A timer calls <span class="info-code">move()</span> about 60 times a second. Every time, it adds the speed to the position, and four <span class="info-code">if</span>s check whether the logo has reached a wall. When it has, it flips direction and calls <span class="info-code">hitWall()</span>.
+</p>
+
+<h2>Your task</h2>
+<p>
+	Do these in order. Each one is a little harder than the last.
+</p>
+<ol>
+	<li>
+		<strong>Change the text on every wall hit.</strong> Every time the logo bounces, it should say something new.
+		<details><summary>Hint</summary><span class="info-code">hitWall()</span> already runs on every bounce. Make an array of words, the way <span class="info-code">colors</span> is an array of colors, and set <span class="info-code">logo.textContent</span> to a random one.</details>
+	</li>
+	<li>
+		<strong>Stop it on <span class="info-code">mouseenter</span>, and start it again on <span class="info-code">mouseleave</span>.</strong> Catch the logo with your mouse, and when you let go it takes off again.
+		<details><summary>Hint</summary>Make a variable like <span class="info-code">var moving = true;</span>. Listen for <span class="info-code">mouseenter</span> and <span class="info-code">mouseleave</span> on <span class="info-code">logo</span>, and set it to <span class="info-code">false</span> or <span class="info-code">true</span>. Then at the very top of <span class="info-code">move()</span>, use an <span class="info-code">if</span> to <span class="info-code">return</span> before anything moves when <span class="info-code">moving</span> is <span class="info-code">false</span>.</details>
+	</li>
+	<li>
+		<strong>Change the colors of the page on click.</strong> Click anywhere and the whole page changes color.
+		<details><summary>Hint</summary>Listen for <span class="info-code">click</span> on <span class="info-code">document</span>, and change <span class="info-code">document.body.style.backgroundColor</span>. For a random color, pick one from an array. To flip between two colors, use an <span class="info-code">if</span>: if the page is black, make it white, else make it black.</details>
+	</li>
+</ol>
+
+<h2>Make it yours</h2>
+<p>
+	Pick what bounces: your name, a word, an emoji. Change its font, its shape, and its speed.
+</p>
+
+<h2>Stretch goal</h2>
+<p>
+	Celebrate the corner. A corner hit is when the logo bounces off a side and the top or bottom in the same step. At the top of <span class="info-code">move()</span>, make a variable with <span class="info-code">var bounces = 0;</span>, add 1 to it inside every bounce, and if <span class="info-code">bounces</span> is 2, do something big.
+</p>
+<p>
+	If you ever forget anything, you can check out <a href="https://cheatsheet.gdwithgd.com/js/" target="_blank">Cheatsheet</a> for help!
+</p>

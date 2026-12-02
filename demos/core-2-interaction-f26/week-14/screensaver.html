@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Screensaver</title>
+	<style>
+		body {
+			margin: 0;
+			height: 100vh;
+			overflow: hidden;
+			background-color: black;
+		}
+		#logo {
+			position: absolute;
+			padding: 12px 24px;
+			border-radius: 999px;
+			background-color: #ff48b0;
+			color: black;
+			font-family: "Arial Black", Arial, sans-serif;
+			font-size: clamp(20px, 6vw, 40px);
+			font-style: italic;
+			white-space: nowrap;
+			user-select: none;
+		}
+	</style>
+</head>
+<body>
+
+	<div id="logo">DVD</div>
+
+	<script>
+
+		// ——————————
+		// The logo
+
+		var logo = document.querySelector("#logo");
+		var colors = ["#ff48b0", "#ffe14d", "#3ddc97", "#4da3ff", "#ff7a1a", "#b388ff"];
+
+		var x = 100;
+		var y = 80;
+		var speedX = 3;
+		var speedY = 2;
+
+		function draw() {
+			logo.style.left = x + "px";
+			logo.style.top = y + "px";
+		}
+
+		function hitWall() {
+			logo.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+			// TODO 1: Change the text too
+		}
+
+		// ——————————
+		// Moving and bouncing
+
+		function move() {
+			x = x + speedX;
+			y = y + speedY;
+
+			if (speedX > 0 && x + logo.offsetWidth > window.innerWidth) {
+				speedX = -speedX;
+				hitWall();
+			}
+			if (speedX < 0 && x < 0) {
+				speedX = -speedX;
+				hitWall();
+			}
+			if (speedY > 0 && y + logo.offsetHeight > window.innerHeight) {
+				speedY = -speedY;
+				hitWall();
+			}
+			if (speedY < 0 && y < 0) {
+				speedY = -speedY;
+				hitWall();
+			}
+
+			draw();
+		}
+
+		setInterval(move, 16);
+
+		// ——————————
+		// Your listeners
+
+		// TODO 2: Stop the logo on mouseenter, and start it again on mouseleave
+
+		// TODO 3: Change the colors of the page on click
+
+	</script>
+
+</body>
+</html>
