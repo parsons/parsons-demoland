@@ -3,7 +3,7 @@
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Screensaver</title>
+	<title>Bouncing Ball</title>
 	<style>
 		body {
 			margin: 0;
@@ -11,15 +11,18 @@
 			overflow: hidden;
 			background-color: black;
 		}
-		/* TODO 5: Make it yours */
-		#logo {
+		#ball {
 			position: absolute;
-			padding: 12px 24px;
-			border-radius: 999px;
+			width: 140px;
+			height: 140px;
+			border-radius: 50%;
+			display: flex;
+			align-items: center;
+			justify-content: center;
 			background-color: #ff48b0;
 			color: black;
 			font-family: "Arial Black", Arial, sans-serif;
-			font-size: clamp(20px, 6vw, 40px);
+			font-size: 26px;
 			font-style: italic;
 			white-space: nowrap;
 			user-select: none;
@@ -28,30 +31,28 @@
 </head>
 <body>
 
-	<div id="logo">DVD</div>
+	<div id="ball">BOING</div>
 
 	<script>
 
 		// ——————————
-		// The logo
+		// The ball
 
-		var logo = document.querySelector("#logo");
+		var ball = document.querySelector("#ball");
 		var colors = ["#ff48b0", "#ffe14d", "#3ddc97", "#4da3ff", "#ff7a1a", "#b388ff"];
 
 		var x = 100;
 		var y = 80;
-		// TODO 1: Make it slower
 		var speedX = 3;
 		var speedY = 2;
 
 		function draw() {
-			logo.style.left = x + "px";
-			logo.style.top = y + "px";
+			ball.style.left = x + "px";
+			ball.style.top = y + "px";
 		}
 
 		function hitWall() {
-			logo.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-			// TODO 2: Change the text too
+			ball.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
 		}
 
 		// ——————————
@@ -61,7 +62,7 @@
 			x = x + speedX;
 			y = y + speedY;
 
-			if (speedX > 0 && x + logo.offsetWidth > window.innerWidth) {
+			if (speedX > 0 && x + ball.offsetWidth > window.innerWidth) {
 				speedX = -speedX;
 				hitWall();
 			}
@@ -69,7 +70,7 @@
 				speedX = -speedX;
 				hitWall();
 			}
-			if (speedY > 0 && y + logo.offsetHeight > window.innerHeight) {
+			if (speedY > 0 && y + ball.offsetHeight > window.innerHeight) {
 				speedY = -speedY;
 				hitWall();
 			}
@@ -85,10 +86,6 @@
 
 		// ——————————
 		// Your listeners
-
-		// TODO 3: Stop the logo on mouseenter, and start it again on mouseleave
-
-		// TODO 4: Change the colors of the page on click
 
 	</script>
 

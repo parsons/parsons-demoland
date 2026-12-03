@@ -217,8 +217,8 @@
 			"clock": {
 				"name": "Clock"
 			},
-			"screensaver": {
-				"name": "Screensaver"
+			"bouncing-ball": {
+				"name": "Bouncing Ball"
 			}
 		}
 	},
